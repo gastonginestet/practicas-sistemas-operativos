@@ -84,6 +84,7 @@ int memory_release(struct inode *inode, struct file *filp) {
 
 ssize_t memory_read(struct file *filp, char *buf,
         size_t count, loff_t *f_pos) {
+    printk("memory_read()\n");
     /* Transfering data to user space */
     if (copy_to_user(buf,memory_buffer,1)) {
         // return 0 if copy_to_user fails
@@ -102,6 +103,7 @@ ssize_t memory_write( struct file *filp, const char *buf,
         size_t count, loff_t *f_pos) {
     const char *tmp;
     tmp=buf+count-1;
+    printk("memory_write()\n");
     if (copy_from_user(memory_buffer,tmp,1)) {
         // return 0 if copy_from_user fails
         return 0;

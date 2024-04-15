@@ -3,7 +3,7 @@
 #include <errno.h>
 #include <sys/syscall.h>
 
-#define NR_rqinfo 450
+#define NR_rqinfo 462 // Corregir el índice de la syscall
 
 int main (int argc, char **argv)
 {
