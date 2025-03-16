@@ -17,7 +17,7 @@ test: .venv
 	$(TEST_RUNNER)
 
 clean:
-	rm -f app
-	rm -f *.pyc
+	rm -fr .venv
+	rm -f poetry.lock
 
 .PHONY: all clean app
