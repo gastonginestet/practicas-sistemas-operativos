@@ -1,7 +1,9 @@
+CFLAGS = -Wall -Werror
+LDLIBS = -lpth
 PROJECT_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 PY = python3.12
-PY_NOGIL = python3.13t -X gil=0
+PY_NOGIL = podman run -it --rm -v .:/mnt docker.io/felopez/python-nogil:latest python3 -X gil=0
 
 VENV = $(PROJECT_DIR)/.venv
 VENV_PY = $(VENV)/bin/$(PY)
@@ -30,12 +32,12 @@ run_klt_py: $(VENV)
 run_ult_py: $(VENV)
 	$(VENV_PY) ult.py
 
-run_ult_py_nogil:
-	$(PY_NOGIL) ult.py
+run_klt_py_nogil:
+	$(PY_NOGIL) /mnt/klt.py
 
 run: run_klt run_klt_py run_ult run_ult_py run_ult_py_nogil
 
-help:
+help::
 	@echo "Makefile targets:"
 	@echo "  all: Build all executables and create virtual environment"
 	@echo "  run_klt: Run C KLT executable"
@@ -46,4 +48,7 @@ help:
 	@echo "  clean: Remove all generated files"
 	@echo "  help: Show this help message"
 
-.PHONY: all help clean run run_klt_py run_ult_py run_klt run_ult run_ult_py_nogil
+clean::
+	rm -f *.o klt ult
+
+.PHONY: all help clean run run_klt_py run_ult_py run_klt run_ult run_klt_py_nogil

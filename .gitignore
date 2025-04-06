@@ -1,1 +1,5 @@
 *.rtf
+*.o
+*.py[co]
+__pycache__
+.venv

@@ -15,8 +15,8 @@ $(EXECUTABLES): $(STATIC_LIBS)
 STATIC_LIBS: common.c common.h
 	$(CC) $(CFLAGS) -c common.c
 
-clean: 
+clean:: 
 	rm -f $(OBJECTS) $(EXECUTABLES) $(STATIC_LIBS)
 
 
-.PHONY: all clean run_klt_py run_ult_py
+.PHONY: all clean
