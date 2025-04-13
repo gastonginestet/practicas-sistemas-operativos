@@ -44,7 +44,7 @@ help::
 	@echo "  run_ult: Run C ULT executable"
 	@echo "  run_klt_py: Run KLT Python script"
 	@echo "  run_ult_py: Run ULT Python script"
-	@echo "  run_ult_py_nogil: Run ULT Python script with no GIL"
+	@echo "  run_klt_py_nogil: Run KLT Python script with no GIL"
 	@echo "  clean: Remove all generated files"
 	@echo "  help: Show this help message"
 
