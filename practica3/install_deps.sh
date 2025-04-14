@@ -8,4 +8,4 @@ if [ $(id -u) -ne 0 ]; then
 fi
 
 apt-get update
-apt-get install -yy git build-essential libpth-dev strace python3 htop podman
+apt-get install -yy git build-essential libpth-dev strace python3 python3-venv htop podman
