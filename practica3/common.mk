@@ -14,6 +14,8 @@ VENV_PIP = $(VENV)/bin/pip
 
 all: klt ult $(VENV)
 
+venv: $(VENV)
+
 $(VENV):
 	$(PY) -m venv $(PROJECT_DIR)/.venv
 	$(VENV_PIP) install --upgrade pip
@@ -49,6 +51,6 @@ help::
 	@echo "  help: Show this help message"
 
 clean::
-	rm -f *.o klt ult
+	rm -f *.o klt ult $(VENV)
 
 .PHONY: all help clean run run_klt_py run_ult_py run_klt run_ult run_klt_py_nogil
