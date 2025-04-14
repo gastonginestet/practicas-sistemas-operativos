@@ -2,7 +2,7 @@ CFLAGS = -Wall -Werror
 LDLIBS = -lpth
 PROJECT_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-PY = python3.12
+PY = python3
 PY_NOGIL = podman run -it --rm -v .:/mnt docker.io/felopez/python-nogil:latest python3 -X gil=0
 
 VENV = $(PROJECT_DIR)/.venv
@@ -12,7 +12,7 @@ VENV_PIP = $(VENV)/bin/pip
 # VENV_PY_NOGIL = $(VENV_NOGIL)/bin/$(PY_NOGIL)
 # VENV_PIP_NOGIL = $(VENV_NOGIL)/bin/pip
 
-all: klt ult venv
+all: klt ult $(VENV)
 
 $(VENV):
 	$(PY) -m venv $(PROJECT_DIR)/.venv
