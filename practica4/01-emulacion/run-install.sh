@@ -1,0 +1,1 @@
+qemu-system-sparc -M SS-5 -m 32 -drive file=sunos414.qcow2,bus=0,unit=3,media=disk -device scsi-cd,channel=0,scsi-id=6,id=cdrom,drive=cdrom,physical_block_size=512 -drive if=none,file=Solaris1_1_2.iso,media=cdrom,id=cdrom -net nic -net user -nographic
