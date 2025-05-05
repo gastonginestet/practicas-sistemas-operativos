@@ -7,6 +7,7 @@
 void *task(void *arg)
 {
     printf("Child thread: PID = %u, THREAD_ID = %d\n", getpid(), gettid());
+    fflush(stdout); // Flush the output buffer to ensure the message is printed immediately
     return NULL;
 }
 
@@ -15,6 +16,7 @@ int main()
     pthread_t thread;
 
     printf("Parent process: PID = %u, THREAD_ID = %d\n", getpid(), gettid());
+    fflush(stdout); // Flush the output buffer to ensure the message is printed immediately
 
     // Create new kernel level thread
     if (pthread_create(&thread, NULL, task, NULL) != 0)

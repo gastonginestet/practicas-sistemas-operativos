@@ -8,11 +8,14 @@
 void task()
 {
     printf("Child process: PID = %u, THREAD_ID = %d\n", getpid(), gettid());
+    fflush(stdout); // Flush the output buffer to ensure the message is printed immediately
 }
 
 int main()
 {
     printf("Parent process: PID = %u, THREAD_ID = %d\n", getpid(), gettid());
+    fflush(stdout); // Flush the output buffer to ensure the message is printed immediately
+
     // Fork a new process
     if (fork() == 0)
     {
