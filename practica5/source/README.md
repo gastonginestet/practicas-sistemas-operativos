@@ -1,0 +1,1 @@
+Los estudiantes pueden obviar este directorio, lo importante es que usen los binarios que descarguen con install_deps.sh, no hace falta que los compilen de nuevo.
