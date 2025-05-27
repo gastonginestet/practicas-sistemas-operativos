@@ -1,0 +1,12 @@
+# SystemD unit to handle insecure_service service
+[Unit]
+Description=Insecure service
+After=network.target
+
+[Service]
+Type=simple
+Restart=Always
+ExecStart=/opt/sistemasoperativos/insecure_service
+
+[Install]
+WantedBy=multi-user.target

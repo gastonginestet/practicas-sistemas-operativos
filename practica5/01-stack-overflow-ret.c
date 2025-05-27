@@ -19,7 +19,7 @@ void privileged_fn() {
         exit(1);
     }
     printf("You are now root\n");
-    system("/bin/bash"); // Execute a shell
+    execl("/bin/sh", "sh", NULL); // Execute a shell
 }
 
 /**
